@@ -32,17 +32,24 @@ export const selectButton = {
 
 // Estilos reutilizables para los iconos de redes sociales.
 export const styleIcon = {
-  fontSize: 30, // Tamaño del icono.
-
-  cursor: "pointer", // Cambia el cursor a una mano.
-
-  color: "#38BDF8", // Color inicial.
-
-  transition: "0.3s", // Hace suave el cambio de color y movimiento.
+  fontSize: 25,
+  width: 52,
+  height: 52,
+  padding: "13px",
+  boxSizing: "border-box",
+  color: "#38BDF8",
+  cursor: "pointer",
+  borderRadius: "50%",
+  backgroundColor: "rgba(56,189,248,0.10)",
+  border: "1px solid rgba(56,189,248,0.25)",
+  transition: "all 0.3s ease",
 
   "&:hover": {
-    transform: "translateY(-3px)", // Eleva el icono.
-    color: "#6a8996ff", // Cambia el color.
+    color: "#FFFFFF",
+    backgroundColor: "rgba(56,189,248,0.22)",
+    borderColor: "#38BDF8",
+    transform: "translateY(-5px)",
+    boxShadow: "0 0 20px rgba(56,189,248,0.3)",
   },
 };
 

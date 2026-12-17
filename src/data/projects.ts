@@ -40,6 +40,7 @@ import Vantex2 from "../assets/VANTEX/Captura de pantalla 2026-05-21 - 18.14.18-
 
 //CEM
 import CEM1 from "../assets/CEM/CEm.png";
+import CEMlogo from "../assets/CEM/CEM_logo.svg";
 
 //BESTIX
 import scroll from "../assets/BESTIX/scroll.png";
@@ -48,7 +49,15 @@ import contactBestix from "../assets/BESTIX/contactBestix.png";
 import homeBestix from "../assets/BESTIX/homeBestix.png";
 //DLF
 import DLFlogo from "../assets/DLF/LogoNegocio.jpeg";
-import CEMlogo from "../assets/CEM/CEM_logo.svg";
+import categorias from "../assets/DLF/categorias.jpg";
+import confimarFactura from "../assets/DLF/confimarFactura.jpg";
+import crudproductos from "../assets/DLF/crudproductos.jpg";
+import crudUsuarios from "../assets/DLF/crudUsuarios.jpg";
+import DLFfactura from "../assets/DLF/DLF-factura.png";
+import estadisticas from "../assets/DLF/estadisticas.jpg";
+import ListaProduct from "../assets/DLF/ListaProduct.jpg";
+import ingresos from "../assets/DLF/ingresos.jpg";
+
 
 const technologies = {
   react: { icon: SiReact, name: "React" },
@@ -184,7 +193,7 @@ export const projects = [
      description:"App full stack con registro de usuarios, CRUD de productos, gestion destock, metricas ventas y generacion de facturas en PDF.",
      technologies: [technologies.react,technologies.nest,technologies.postgres,technologies.typeorm,technologies.typescript,technologies.mui,],
      color:"#38BDF8",
-     images:[CEM1],
+     images:[categorias,confimarFactura,crudproductos,crudUsuarios,estadisticas,ingresos,ListaProduct,DLFfactura],
      github: "https://github.com/LeonelMauro/DLF-PERFORMANCE",
 
      demo: "",

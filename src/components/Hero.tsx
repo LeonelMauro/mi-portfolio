@@ -1,14 +1,30 @@
-import { Box, Typography } from "@mui/material";
+import {  Typography } from "@mui/material";
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
 import foto from '../assets/fot-perfil.png'
 import { styleIcon } from "../styles/sectionStyles";
-
+import { useState } from "react";
+import CheckIcon from "@mui/icons-material/Check";
+import { Box, Tooltip, IconButton } from "@mui/material";
 function Hero () {
+  const [copied, setCopied] = useState(false);
+  
 
+  const email = "leoonelvj@gmail.com";
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      console.error("Error al copiar el correo:", error);
+    }
+  };
   return(
-    <Box id="inicio" className="portfolio-hero" sx={{
+    <Box id="home" className="portfolio-hero" sx={{
       minHeight: '100vh',//abarca todo el tamaño de la pantalla
       display: 'flex',//indica que sea flexible y se mueva los componentes
       flexDirection:{//que indica la dirección.
@@ -92,25 +108,60 @@ function Hero () {
           Desarrollador Full Stack especializado en React y NestJS.
         </Typography>
         <Box
-        sx={{
-          display:'flex',
-          justifyContent: "center",//Distribuye el espacio horizontal.ej: A B
-          gap:5,//distancia entre cada componente
-          
-        }}
-        >
-        <GitHubIcon
-          sx={styleIcon}
-        />
+  sx={{
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 5,
+  }}
+>
+  {/* GitHub */}
+  <Tooltip title="Visitar GitHub">
+    <IconButton
+      component="a"
+      href="https://github.com/LeonelMauro"
+      target="_blank"
+      rel="noopener noreferrer"
+      sx={styleIcon}
+    >
+      <GitHubIcon />
+    </IconButton>
+  </Tooltip>
 
-        <LinkedInIcon
-          sx={styleIcon}
-        />
+  {/* LinkedIn */}
+  <Tooltip title="Visitar LinkedIn">
+    <IconButton
+      component="a"
+      href="https://www.linkedin.com/in/leo-carcereri/"
+      target="_blank"
+      rel="noopener noreferrer"
+      sx={styleIcon}
+    >
+      <LinkedInIcon />
+    </IconButton>
+  </Tooltip>
 
-        <EmailIcon
-          sx={styleIcon}
-        />
-      </Box>
+  {/* Copiar correo */}
+  <Tooltip title={copied ? "¡Copiado!" : "Copiar correo"}>
+    <IconButton
+      onClick={handleCopyEmail}
+      sx={{
+        ...styleIcon,
+        color: copied ? "#22C55E" : "#38BDF8",
+        borderColor: copied
+          ? "rgba(34,197,94,0.5)"
+          : "rgba(56,189,248,0.25)",
+        backgroundColor: copied
+          ? "rgba(34,197,94,0.12)"
+          : "rgba(56,189,248,0.10)",
+      }}
+    >
+      {copied ? <CheckIcon /> : <EmailIcon />}
+    </IconButton>
+  </Tooltip>
+</Box>
+
+
       </Box>
       <Box className="hero-photo-block">
 
