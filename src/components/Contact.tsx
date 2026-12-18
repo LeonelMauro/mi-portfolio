@@ -8,6 +8,8 @@ import {
   Typography,
   Tooltip,
   IconButton,
+  Alert,
+  Snackbar,
 } from "@mui/material";
 
 import GitHubIcon from "@mui/icons-material/GitHub";
@@ -15,6 +17,8 @@ import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CheckIcon from "@mui/icons-material/Check";
+import emailjs from "@emailjs/browser";
+import { skillsSectionStyles } from "../styles/sectionStyles";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -51,13 +55,53 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    console.log(formData);
-  };
+    setSending(true);
 
-  const fieldStyles = {
+    try {
+      const templateParams = {
+        ...formData,
+        time: new Date().toLocaleString("es-AR"),
+      };
+
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        templateParams,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      setFeedback({
+        open: true,
+        severity: "success",
+        message: "¡Mensaje enviado correctamente!",
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+
+      } catch (error) {
+        console.error("Error al enviar el correo:", error);
+
+        setFeedback({
+          open: true,
+          severity: "error",
+          message: "No se pudo enviar el mensaje. Intentá nuevamente.",
+        });
+
+      } finally {
+        setSending(false);
+      }
+    };
+    const fieldStyles = {
     "& .MuiInputLabel-root": {
       color: "#94A3B8",
     },
@@ -80,22 +124,28 @@ function Contact() {
     },
   };
 
+  const [sending, setSending] = useState(false);
+
+  const [feedback, setFeedback] = useState<{
+    open: boolean;
+    severity: "success" | "error";
+    message: string;
+  }>({
+    open: false,
+    severity: "success",
+    message: "",
+  });
+
   return (
     <Box
-      id="contact"
-      sx={{
-        py: { xs: 8, md: 12 },
-        px: { xs: 2, md: 5 },
-        backgroundColor: "#0F172A",
-        scrollMarginTop: "80px",
-      }}
-    >
+  id="contact"sx={skillsSectionStyles}
+>
       {/* Encabezado */}
       <Box sx={{ textAlign: "center", mb: 8 }}>
         <Typography
           sx={{
             color: "#38BDF8",
-            fontSize: 13,
+            fontSize: 18,
             fontWeight: 700,
             letterSpacing: 3,
             mb: 2,
@@ -383,6 +433,7 @@ function Contact() {
             type="submit"
             variant="contained"
             endIcon={<SendRoundedIcon />}
+            disabled={sending}
             sx={{
               py: 1.5,
               backgroundColor: "#38BDF8",
@@ -396,12 +447,38 @@ function Contact() {
                 backgroundColor: "#0EA5E9",
                 boxShadow: "0 5px 20px rgba(56,189,248,0.2)",
               },
+              "&.Mui-disabled": {
+                backgroundColor: "#64748B",
+                color: "#fff",
+              },
             }}
           >
-            Enviar mensaje
+            {sending ? "Enviando..." : "Enviar mensaje"}
           </Button>
         </Box>
       </Box>
+      <Snackbar
+  open={feedback.open}
+  autoHideDuration={5000}
+  onClose={() =>
+    setFeedback({ ...feedback, open: false })
+  }
+  anchorOrigin={{
+    vertical: "bottom",
+    horizontal: "center",
+  }}
+>
+  <Alert
+    onClose={() =>
+      setFeedback({ ...feedback, open: false })
+    }
+    severity={feedback.severity}
+    variant="filled"
+    sx={{ width: "100%" }}
+  >
+    {feedback.message}
+  </Alert>
+</Snackbar>
     </Box>
   );
 }

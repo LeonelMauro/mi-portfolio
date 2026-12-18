@@ -68,9 +68,12 @@ function Header() {
       >
         {/* Menú escritorio */}
         <Box
-          sx={{
+           sx={{
             display: { xs: "none", md: "flex" },
             gap: 1,
+            position: "absolute",
+            left: "50%",
+            transform: "translateX(-50%)",
           }}
         >
           {menuItems.map((item) => (
@@ -129,21 +132,21 @@ function Header() {
             }}
           >
             {menuItems.map((item) => (
-  <MenuItem
-    key={item.id}
-    onClick={() => handleNavigation(item.id)}
-    sx={{
-      fontSize: 13,
-      letterSpacing: 1,
-      "&:hover": {
-        backgroundColor: "rgba(56,189,248,0.12)",
-        color: "#38BDF8",
-      },
-    }}
-  >
-    {item.label}
-  </MenuItem>
-))}
+            <MenuItem
+              key={item.id}
+              onClick={() => handleNavigation(item.id)}
+              sx={{
+                fontSize: 13,
+                letterSpacing: 1,
+                "&:hover": {
+                  backgroundColor: "rgba(56,189,248,0.12)",
+                  color: "#38BDF8",
+                },
+              }}
+            >
+              {item.label}
+            </MenuItem>
+          ))}
           </Menu>
         </Box>
       </Toolbar>

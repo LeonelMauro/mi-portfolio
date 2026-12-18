@@ -81,11 +81,11 @@ function Skills (){
                 sx={{
                 color:'#fff',
                 mb:3,
-                fontWeight: 600,
                 textAlign: "center",
                 borderBottom: "1px solid rgba(255,255,255,.1)",
                 pb: 1,
                 }}
+                
                 >
                     Frontend
                 </Typography>
