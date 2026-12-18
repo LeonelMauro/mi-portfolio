@@ -8,7 +8,6 @@ import {
   Typography,
   Tooltip,
   IconButton,
-  Snackbar,
 } from "@mui/material";
 
 import GitHubIcon from "@mui/icons-material/GitHub";
@@ -25,7 +24,6 @@ function Contact() {
     message: "",
   });
   const [copied, setCopied] = useState(false);
-  const [showSnackbar, setShowSnackbar] = useState(false);
 
   const email = "leooenlvj@gmail.com";
 
@@ -33,7 +31,6 @@ function Contact() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      setShowSnackbar(true);
 
       setTimeout(() => {
         setCopied(false);
